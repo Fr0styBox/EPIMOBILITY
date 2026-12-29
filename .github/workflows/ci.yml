@@ -78,7 +78,7 @@ jobs:
       - run: uv run pytest packages apps/api/tests/functional
       - name: Test QS and Wikimedia scrapers offline
         working-directory: scraping-test
-        run: uv run --python 3.13 --frozen python -m pytest -q
+        run: uv run --python 3.13 --frozen --no-build python -m pytest -q
 
   e2e:
     name: Build + end-to-end (Docker, PostgreSQL)
