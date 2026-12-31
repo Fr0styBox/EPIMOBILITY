@@ -23,10 +23,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions: [sem
   of CI), documented in `docs/technical/operations.md` and ADR-0008.
 - API reference for web and mobile developers (`docs/technical/api.md`): sign-in, errors, every route with a real
   example, how to display a result, routes not built yet.
+- User documentation: glossary and frequently asked questions for students and administrators (`docs/user/`).
 - Unit, functional and end-to-end tests; CI (`ci.yml`) with Docker build and PostgreSQL.
 - Docker Compose: database and API in one command, demo dataset loaded at startup.
 - CI: dependency licence check and secret scan across the full history; Dependabot.
 - Ruff: PEP 8 rules completed (`W`, `N`) and line length checked at 120 characters.
+- Wishes deadline set by the admin (`PUT /api/admin/settings`): wishes close at that date, and
+  `GET /api/me/wishes` returns it with an `open` flag.
 - Database migrations (Alembic), applied by the API at startup: the schema of a deployed database can change without
   losing its data. A database created before migrations is adopted as it is.
 
@@ -34,6 +37,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions: [sem
 
 - API: starting a run with a seed below 0 or above 2147483647 is rejected with a 422 naming `seed`; it used to
   answer 500 on PostgreSQL, whose integer column cannot hold the value.
+- Publication: a wish changed after a run used to be accepted, then ignored by that run once published; the
+  student saw a result explained with their old wishes. Only a run computed after the wishes deadline can now be
+  published (not a replay, which reuses the original wishes).
 - API: after the database closed its connections (Neon does it when it suspends an idle database), the next request
   answered 500. Each pooled connection is now checked before use and replaced if the server closed it.
 - Rule configurations: a malformed configuration (wrong shape or type, constant that cannot be compared,
